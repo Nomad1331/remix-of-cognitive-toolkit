@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Cognitive Enhancement Design System
+  Aesthetic: "Lab notebook meets quiet ambition"
+  Tone: Calm, serious, anti-woo, pro-clarity
+*/
+
+@layer base {
+  :root {
+    /* Core palette - Warm paper meets deep slate with accent colors */
+    --background: 42 30% 96%;
+    --foreground: 222 30% 14%;
+
+    /* Paper-like surfaces with warmth */
+    --card: 40 35% 94%;
+    --card-foreground: 222 30% 14%;
+
+    --popover: 42 30% 96%;
+    --popover-foreground: 222 30% 14%;
+
+    /* Deep teal-slate primary - more distinctive */
+    --primary: 200 35% 22%;
+    --primary-foreground: 42 30% 96%;
+
+    /* Warm secondary tones */
+    --secondary: 38 25% 88%;
+    --secondary-foreground: 222 30% 18%;
+
+    --muted: 40 15% 90%;
+    --muted-foreground: 222 15% 42%;
+
+    /* Distinctive accent - amber/copper */
+    --accent: 28 75% 48%;
+    --accent-foreground: 42 30% 98%;
+
+    /* Functional colors */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 42 30% 98%;
+
+    /* Borders and inputs */
+    --border: 222 18% 82%;
+    --input: 222 18% 82%;
+    --ring: 200 35% 28%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 40 25% 94%;
+    --sidebar-foreground: 222 30% 18%;
+    --sidebar-primary: 200 35% 22%;
+    --sidebar-primary-foreground: 42 30% 96%;
+    --sidebar-accent: 38 20% 88%;
+    --sidebar-accent-foreground: 222 30% 18%;
+    --sidebar-border: 222 18% 82%;
+    --sidebar-ring: 200 35% 28%;
+
+    /* Custom semantic tokens */
+    --surface-raised: 40 25% 92%;
+    --surface-sunken: 42 20% 94%;
+    --text-subtle: 222 12% 48%;
+    --link: 200 55% 40%;
+    --link-hover: 200 60% 32%;
+    --success: 158 55% 38%;
+    --warning: 32 85% 50%;
+    
+    /* Hero gradient stops */
+    --gradient-start: 200 35% 22%;
+    --gradient-mid: 210 30% 28%;
+    --gradient-end: 222 25% 18%;
+  }
+
+  .dark {
+    --background: 222 25% 7%;
+    --foreground: 40 20% 92%;
+
+    --card: 222 22% 11%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 222 25% 7%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 40 25% 88%;
+    --primary-foreground: 222 25% 10%;
+
+    --secondary: 222 18% 16%;
+    --secondary-foreground: 40 20% 88%;
+
+    --muted: 222 18% 14%;
+    --muted-foreground: 40 12% 58%;
+
+    --accent: 28 65% 55%;
+    --accent-foreground: 222 25% 10%;
+
+    --destructive: 0 55% 45%;
+    --destructive-foreground: 40 20% 92%;
+
+    --border: 222 18% 18%;
+    --input: 222 18% 18%;
+    --ring: 40 20% 68%;
+
+    --sidebar-background: 222 22% 9%;
+    --sidebar-foreground: 40 20% 88%;
+    --sidebar-primary: 40 20% 88%;
+    --sidebar-primary-foreground: 222 25% 10%;
+    --sidebar-accent: 222 18% 14%;
+    --sidebar-accent-foreground: 40 20% 88%;
+    --sidebar-border: 222 18% 16%;
+    --sidebar-ring: 40 20% 68%;
+
+    --surface-raised: 222 20% 13%;
+    --surface-sunken: 222 25% 6%;
+    --text-subtle: 40 10% 52%;
+    --link: 195 55% 58%;
+    --link-hover: 195 55% 68%;
+    --success: 158 50% 48%;
+    --warning: 32 75% 55%;
+    
+    --gradient-start: 222 25% 12%;
+    --gradient-mid: 215 28% 16%;
+    --gradient-end: 210 30% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Mono', 'SF Mono', 'Menlo', monospace;
+    @apply font-semibold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-accent/25 text-foreground;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .mono-heading {
+    font-family: 'IBM Plex Mono', monospace;
+    @apply tracking-tight;
+  }
+
+  .text-link {
+    @apply text-[hsl(var(--link))] hover:text-[hsl(var(--link-hover))] underline underline-offset-2 transition-colors;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:border-accent/30 hover:-translate-y-0.5;
+  }
+
+  .tool-card {
+    @apply bg-card border border-border rounded-lg p-6 card-hover relative overflow-hidden;
+  }
+
+  .tool-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent/60 via-accent to-accent/60 opacity-0 transition-opacity duration-300;
+  }
+
+  .tool-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-16 md:py-24;
+  }
+
+  .divider {
+    @apply border-t border-border/60;
+  }
+
+  .tag {
+    @apply inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-secondary text-secondary-foreground border border-border/50;
+  }
+
+  .evidence-tag {
+    @apply tag bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/20;
+  }
+
+  /* Hero section specific styles */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg, 
+      hsl(var(--gradient-start)) 0%, 
+      hsl(var(--gradient-mid)) 50%, 
+      hsl(var(--gradient-end)) 100%
+    );
+  }
+
+  .hero-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--accent) / 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsl(200 50% 50% / 0.06) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .neural-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20 L35 35 M65 20 L50 35 M35 65 L50 50 M80 65 L65 50 M35 35 L50 50 L65 35 M50 50 L50 65' stroke='%23C2956E' stroke-opacity='0.08' stroke-width='1' fill='none'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23C2956E' fill-opacity='0.1'/%3E%3Ccircle cx='65' cy='20' r='2' fill='%23C2956E' fill-opacity='0.08'/%3E%3Ccircle cx='35' cy='65' r='2' fill='%23C2956E' fill-opacity='0.08'/%3E%3Ccircle cx='80' cy='65' r='3' fill='%23C2956E' fill-opacity='0.1'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23C2956E' fill-opacity='0.12'/%3E%3C/svg%3E");
+  }
+
+  /* Decorative accents */
+  .accent-line {
+    @apply w-12 h-1 bg-gradient-to-r from-accent to-accent/60 rounded-full;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 40px -10px hsl(var(--accent) / 0.3);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stagger-children > * {
+    @apply animate-fade-in;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 75ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 150ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 225ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 300ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 375ms; }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-muted-foreground;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(to right, hsl(var(--accent)), hsl(var(--primary))) 1;
+  }
+}
