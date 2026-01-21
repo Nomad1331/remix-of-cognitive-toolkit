@@ -2,16 +2,66 @@
 
 All notable changes to the Cognitive Enhancement website will be documented in this file.
 
+## [2.1.0] - 2026-01-21
+
+### Added
+- **Vercel SPA Routing Fix** - Added `vercel.json` configuration to properly handle client-side routing on Vercel deployments (fixes 404 errors on page refresh)
+- **Custom Favicon & Branding** - Replaced default favicon with custom neural brain logo
+- **Interactive Training Log** - Users can now input their own training data:
+  - Add/remove training sessions
+  - Log session type, duration, and metrics
+  - Track foundations (sleep, exercise)
+  - Note real-world transfer observations
+  - View calculated daily stats
+
+### Changed
+- **Light Mode Color Scheme** - Completely redesigned for a sophisticated warm aesthetic:
+  - Rich amber-gold accents instead of generic blue
+  - Warm taupe backgrounds with better contrast
+  - Professional color balance matching the dark mode quality
+  
+- **Methods Page Redesign**
+  - Enhanced principle cards with gradient icons
+  - Better visual hierarchy with feature-card styling
+  - Neural pattern backgrounds
+  
+- **Tools Page Redesign**
+  - Structured training stack section with icons
+  - Enhanced tool cards with hover effects
+  - Better organized beginner/intermediate/advanced progression
+  
+- **FAQ Page Redesign**
+  - Category icons for visual organization
+  - Enhanced accordion styling with hover states
+  - Improved CTA section with Discord link
+  
+- **Community Page Redesign**
+  - Bold Discord CTA with gradient background
+  - Feature cards with animated icons
+  - Philosophy principles grid
+  - "Built by Practitioners" section
+  
+- **Foundations Page Redesign**
+  - Color-coded foundation cards (sleep, nutrition, exercise)
+  - Visual hierarchy improvement
+  - Interactive hierarchy section with numbered steps
+
+### Removed
+- All references to "Lovable" branding from HTML meta tags and index.html
+- Default Lovable favicon and OpenGraph images
+
+### Technical
+- Updated light mode CSS variables for richer, warmer palette
+- Added vercel.json for SPA fallback routing
+- Made Training Log fully interactive with React state management
+
+---
+
 ## [2.0.0] - 2026-01-21
 
 ### Added
 - **Dark Mode Toggle** - Default dark theme with toggleable light mode, persisted in localStorage
 - **Training Log Template Page** (`/training-log`) - Comprehensive example showing how to track daily cognitive training
-  - Sample week of training entries with sessions, metrics, and notes
-  - Weekly stats overview with trends
-  - Template structure for daily, weekly, and monthly tracking
-  - Pro tips from the community
-  - Transfer observation documentation
 
 ### Changed
 - **Complete Visual Redesign** - "Neural Laboratory" aesthetic
@@ -19,53 +69,6 @@ All notable changes to the Cognitive Enhancement website will be documented in t
   - Refined dark-first color palette with electric amber accent
   - Deep space backgrounds with warm accent glows
   - Enhanced glassmorphism navigation and components
-  
-- **Enhanced Components**
-  - Redesigned card hover effects with accent glows and transforms
-  - New stat cards with gradient overlays
-  - Improved tool cards with category-specific colors
-  - Method cards with evidence level badges
-  - Page headers with decorative backgrounds and accent lines
-  
-- **Navigation Improvements**
-  - Added Training Log to main navigation
-  - Glassmorphism header with blur effect
-  - Animated theme toggle with icon transitions
-  - Enhanced mobile menu with improved hierarchy
-  
-- **Homepage Redesign**
-  - Larger, bolder hero typography with gradient accent
-  - Animated pulse badge for community status
-  - Redesigned stat cards with colored icons
-  - Community highlights grid section
-  - Enhanced CTA sections with glow effects
-  
-- **Footer Redesign**
-  - 5-column layout with better organization
-  - Principles list with accent dots
-  - Social links and active member indicator
-
-### Technical
-- New CSS design tokens for dark/light modes
-- JetBrains Mono font integration
-- Enhanced animation system (glow, pulse, scale-in)
-- Grid and neural pattern overlays
-- Glassmorphism utility classes
-- Feature card and stat card component styles
-- Training log specific styles (log-entry, metric-pill)
-
----
-
-## [1.1.0] - 2026-01-21
-
-### Added
-- **FAQ page** (`/faq`) with comprehensive Q&A organized by category
-- **Getting Started guide** (`/getting-started`) with 30-day training plan
-
-### Changed
-- Complete visual redesign with enhanced aesthetics
-- Homepage hero section completely redesigned
-- Navigation improvements
 
 ---
 

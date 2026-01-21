@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { HelpCircle, MessageSquare } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import {
@@ -104,6 +105,14 @@ const faqs = [
   }
 ];
 
+const categoryIcons: Record<string, string> = {
+  "Getting Started": "🚀",
+  "Training Methods": "🧠",
+  "Evidence & Results": "📊",
+  "Foundations": "🏗️",
+  "Community": "👥"
+};
+
 export default function FAQ() {
   return (
     <Layout>
@@ -122,23 +131,26 @@ export default function FAQ() {
               transition={{ duration: 0.4, delay: sectionIndex * 0.1 }}
               className="mb-12"
             >
-              <h2 className="font-mono text-lg font-semibold text-foreground mb-4 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-sm">
-                  {sectionIndex + 1}
+              <h2 className="font-mono text-lg font-semibold text-foreground mb-6 flex items-center gap-3">
+                <span className="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center text-lg">
+                  {categoryIcons[section.category] || "📌"}
                 </span>
                 {section.category}
               </h2>
-              <Accordion type="single" collapsible className="space-y-2">
+              <Accordion type="single" collapsible className="space-y-3">
                 {section.questions.map((faq, index) => (
                   <AccordionItem
                     key={index}
                     value={`${section.category}-${index}`}
-                    className="bg-card border border-border rounded-lg px-5 data-[state=open]:border-accent/30 transition-colors"
+                    className="bg-card border border-border rounded-xl px-5 data-[state=open]:border-accent/40 data-[state=open]:shadow-lg transition-all duration-300"
                   >
-                    <AccordionTrigger className="text-left font-medium text-foreground hover:text-accent py-4 hover:no-underline">
-                      {faq.q}
+                    <AccordionTrigger className="text-left font-medium text-foreground hover:text-accent py-5 hover:no-underline group">
+                      <span className="flex items-center gap-3">
+                        <HelpCircle className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors shrink-0" />
+                        {faq.q}
+                      </span>
                     </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-4 leading-relaxed">
+                    <AccordionContent className="text-muted-foreground pb-5 leading-relaxed pl-7">
                       {faq.a}
                     </AccordionContent>
                   </AccordionItem>
@@ -151,23 +163,29 @@ export default function FAQ() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-16 p-8 bg-card border border-border rounded-2xl text-center"
+            className="mt-16 p-8 bg-card border border-border rounded-2xl text-center relative overflow-hidden"
           >
-            <h3 className="font-mono text-lg font-semibold text-foreground mb-3">
-              Still have questions?
-            </h3>
-            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-              Join our Discord community to ask questions, share your progress, 
-              and connect with other practitioners.
-            </p>
-            <a
-              href="https://discord.gg/cognitiveenhancement"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Join Discord Community
-            </a>
+            <div className="absolute inset-0 neural-pattern opacity-30" />
+            <div className="relative">
+              <div className="w-14 h-14 rounded-2xl bg-accent/15 flex items-center justify-center mx-auto mb-4">
+                <MessageSquare className="w-7 h-7 text-accent" />
+              </div>
+              <h3 className="font-mono text-xl font-semibold text-foreground mb-3">
+                Still have questions?
+              </h3>
+              <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                Join our Discord community to ask questions, share your progress, 
+                and connect with other practitioners.
+              </p>
+              <a
+                href="https://discord.gg/cognitiveenhancement"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-accent text-accent-foreground font-semibold rounded-xl hover:bg-accent/90 transition-all duration-300 shadow-lg shadow-accent/25"
+              >
+                Join Discord Community
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>
