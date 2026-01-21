@@ -10,36 +10,56 @@ interface ToolCardProps {
 }
 
 export function ToolCard({ name, description, url, category, tags = [] }: ToolCardProps) {
+  const categoryColors: Record<string, string> = {
+    "Working Memory": "bg-blue-500/15 text-blue-500 border-blue-500/25 dark:bg-blue-400/15 dark:text-blue-400 dark:border-blue-400/25",
+    "Reasoning": "bg-purple-500/15 text-purple-500 border-purple-500/25 dark:bg-purple-400/15 dark:text-purple-400 dark:border-purple-400/25",
+    "Attention": "bg-emerald-500/15 text-emerald-500 border-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-400 dark:border-emerald-400/25",
+  };
+
   return (
     <motion.a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="tool-card group block"
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.2 }}
+      className="group block bg-card border border-border rounded-2xl p-6 relative overflow-hidden transition-all duration-300 hover:border-accent/40"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      style={{ 
+        boxShadow: "0 4px 20px -4px hsl(var(--foreground) / 0.05)"
+      }}
     >
-      <div className="flex items-start justify-between mb-3">
-        <div>
-          <span className="tag mb-2">{category}</span>
-          <h3 className="font-mono font-semibold text-foreground mt-2 group-hover:text-accent transition-colors">
-            {name}
-          </h3>
+      {/* Gradient overlay on hover */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      
+      {/* Top accent line */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+      <div className="relative">
+        <div className="flex items-start justify-between mb-4">
+          <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium border ${categoryColors[category] || 'bg-secondary text-secondary-foreground border-border'}`}>
+            {category}
+          </span>
+          <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors duration-300" />
         </div>
-        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors" />
+
+        <h3 className="font-mono text-lg font-semibold text-foreground group-hover:text-accent transition-colors duration-300 mb-3">
+          {name}
+        </h3>
+
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          {description}
+        </p>
+
+        {tags.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span key={tag} className="text-xs text-muted-foreground font-mono opacity-60 group-hover:opacity-100 transition-opacity">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-        {description}
-      </p>
-      {tags.length > 0 && (
-        <div className="flex flex-wrap gap-1">
-          {tags.map((tag) => (
-            <span key={tag} className="text-xs text-subtle font-mono">
-              #{tag}
-            </span>
-          ))}
-        </div>
-      )}
     </motion.a>
   );
 }
