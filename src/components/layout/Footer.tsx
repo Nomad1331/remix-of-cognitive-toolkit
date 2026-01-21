@@ -1,73 +1,156 @@
 import { Link } from "react-router-dom";
+import { Brain, ExternalLink, Github, MessageCircle } from "lucide-react";
+
+const footerLinks = {
+  training: [
+    { name: "Training Methods", href: "/methods" },
+    { name: "Free Tools", href: "/tools" },
+    { name: "Training Log", href: "/training-log" },
+    { name: "Getting Started", href: "/getting-started" },
+  ],
+  foundations: [
+    { name: "Sleep", href: "/foundations/sleep" },
+    { name: "Nutrition", href: "/foundations/nutrition" },
+    { name: "Exercise", href: "/foundations/exercise" },
+  ],
+  community: [
+    { name: "Join Discord", href: "https://discord.gg/cognitiveenhancement", external: true },
+    { name: "FAQ", href: "/faq" },
+    { name: "Resources", href: "/resources" },
+  ],
+};
+
+const principles = [
+  "Evidence over anecdote",
+  "Consistency beats intensity",
+  "Transfer to real life",
+  "Anti-woo, pro-clarity",
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card/50">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="md:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
-                <span className="text-primary-foreground font-mono text-sm font-bold">CE</span>
+    <footer className="border-t border-border bg-card/30">
+      <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+          {/* Brand Section */}
+          <div className="lg:col-span-2">
+            <Link to="/" className="flex items-center gap-3 mb-6 group">
+              <div className="w-10 h-10 bg-gradient-to-br from-accent to-accent/80 rounded-xl flex items-center justify-center">
+                <Brain className="w-5 h-5 text-accent-foreground" />
               </div>
-              <span className="font-mono font-semibold text-foreground">
+              <span className="font-mono font-bold text-foreground text-lg">
                 Cognitive Enhancement
               </span>
             </Link>
-            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              A science-backed community focused on evidence-based cognitive training. 
-              No hype. No woo. Just deliberate practice and measurable progress.
+            <p className="text-muted-foreground text-sm leading-relaxed max-w-sm mb-6">
+              A science-backed community of practitioners training their cognition through 
+              evidence-based methods. No hype. No woo. Just deliberate practice and measurable progress.
             </p>
+            
+            {/* Principles */}
+            <div className="space-y-2">
+              <span className="text-xs font-mono text-accent uppercase tracking-wider">Principles</span>
+              <ul className="space-y-1.5">
+                {principles.map((principle) => (
+                  <li key={principle} className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="w-1.5 h-1.5 rounded-full bg-accent/60" />
+                    {principle}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Navigation */}
+          {/* Training Links */}
           <div>
-            <h4 className="font-mono font-semibold text-sm text-foreground mb-4">Navigate</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/methods" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Training Methods
-                </Link>
-              </li>
-              <li>
-                <Link to="/foundations" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Foundations
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Free Tools
-                </Link>
-              </li>
-              <li>
-                <Link to="/community" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Community
-                </Link>
-              </li>
+            <h4 className="font-mono font-semibold text-sm text-foreground mb-4 uppercase tracking-wider">
+              Training
+            </h4>
+            <ul className="space-y-3">
+              {footerLinks.training.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.href}
+                    className="text-sm text-muted-foreground hover:text-accent transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Principles */}
+          {/* Foundations Links */}
           <div>
-            <h4 className="font-mono font-semibold text-sm text-foreground mb-4">Principles</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>Evidence over anecdote</li>
-              <li>Consistency over intensity</li>
-              <li>Transfer to real life</li>
-              <li>Community accelerates growth</li>
+            <h4 className="font-mono font-semibold text-sm text-foreground mb-4 uppercase tracking-wider">
+              Foundations
+            </h4>
+            <ul className="space-y-3">
+              {footerLinks.foundations.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.href}
+                    className="text-sm text-muted-foreground hover:text-accent transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Community Links */}
+          <div>
+            <h4 className="font-mono font-semibold text-sm text-foreground mb-4 uppercase tracking-wider">
+              Community
+            </h4>
+            <ul className="space-y-3">
+              {footerLinks.community.map((link) => (
+                <li key={link.name}>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent transition-colors duration-200"
+                    >
+                      {link.name}
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-muted-foreground hover:text-accent transition-colors duration-200"
+                    >
+                      {link.name}
+                    </Link>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-border mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        {/* Bottom Bar */}
+        <div className="border-t border-border mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Cognitive Enhancement Community. 
-            <span className="ml-2 font-mono">Utility with dignity.</span>
+            © {new Date().getFullYear()} Cognitive Enhancement Community
           </p>
-          <p className="text-xs text-muted-foreground font-mono">
-            ~429 members doing the work
-          </p>
+          <div className="flex items-center gap-6">
+            <a
+              href="https://discord.gg/cognitiveenhancement"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-accent transition-colors"
+              aria-label="Discord"
+            >
+              <MessageCircle className="w-5 h-5" />
+            </a>
+            <span className="text-xs text-muted-foreground font-mono flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
+              429+ active members
+            </span>
+          </div>
         </div>
       </div>
     </footer>

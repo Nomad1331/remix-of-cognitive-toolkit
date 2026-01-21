@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
 import Index from "./pages/Index";
 import Methods from "./pages/Methods";
 import WorkingMemory from "./pages/methods/WorkingMemory";
@@ -17,13 +18,28 @@ import Community from "./pages/Community";
 import Resources from "./pages/Resources";
 import FAQ from "./pages/FAQ";
 import GettingStarted from "./pages/GettingStarted";
+import TrainingLog from "./pages/TrainingLog";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+// Initialize dark mode on app load
+function ThemeInitializer() {
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+      document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
+  return null;
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      <ThemeInitializer />
       <Toaster />
       <Sonner />
       <BrowserRouter>
@@ -42,6 +58,7 @@ const App = () => (
           <Route path="/resources" element={<Resources />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/getting-started" element={<GettingStarted />} />
+          <Route path="/training-log" element={<TrainingLog />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
