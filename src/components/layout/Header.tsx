@@ -17,13 +17,15 @@ const navigation = [
     ],
   },
   {
-    name: "Foundations",
+    name: "The 5 Pillars",
     href: "/foundations",
     children: [
       { name: "Overview", href: "/foundations" },
       { name: "Sleep", href: "/foundations/sleep" },
       { name: "Nutrition", href: "/foundations/nutrition" },
       { name: "Exercise", href: "/foundations/exercise" },
+      { name: "Meditation", href: "/foundations/meditation" },
+      { name: "Social Interaction", href: "/foundations/social" },
     ],
   },
   { name: "Tools", href: "/tools" },

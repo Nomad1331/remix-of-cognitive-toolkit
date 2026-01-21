@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Methods from "./pages/Methods";
 import WorkingMemory from "./pages/methods/WorkingMemory";
@@ -13,6 +14,8 @@ import Foundations from "./pages/Foundations";
 import Sleep from "./pages/foundations/Sleep";
 import Nutrition from "./pages/foundations/Nutrition";
 import Exercise from "./pages/foundations/Exercise";
+import Meditation from "./pages/foundations/Meditation";
+import Social from "./pages/foundations/Social";
 import Tools from "./pages/Tools";
 import Community from "./pages/Community";
 import Resources from "./pages/Resources";
@@ -43,6 +46,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/methods" element={<Methods />} />
@@ -53,6 +57,8 @@ const App = () => (
           <Route path="/foundations/sleep" element={<Sleep />} />
           <Route path="/foundations/nutrition" element={<Nutrition />} />
           <Route path="/foundations/exercise" element={<Exercise />} />
+          <Route path="/foundations/meditation" element={<Meditation />} />
+          <Route path="/foundations/social" element={<Social />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/community" element={<Community />} />
           <Route path="/resources" element={<Resources />} />

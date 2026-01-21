@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Brain, Target, Lightbulb, Moon, Apple, Dumbbell, ArrowRight, Users, BookOpen, Sparkles, Zap, TrendingUp, Clock, BarChart3 } from "lucide-react";
+import { Brain, Target, Lightbulb, Moon, Apple, Dumbbell, ArrowRight, Users, BookOpen, Sparkles, Zap, TrendingUp, Clock, BarChart3, Heart, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { MethodCard } from "@/components/ui/MethodCard";
 
@@ -10,10 +10,12 @@ const methods = [
   { title: "Attention", description: "Sharpen focus with Aposner, 3D-MOT, and UFOV training for enhanced visual and executive attention.", href: "/methods/attention", icon: Target, evidenceLevel: "moderate" as const },
 ];
 
-const foundations = [
+const pillars = [
   { title: "Sleep", href: "/foundations/sleep", icon: Moon, description: "Memory consolidation happens during sleep" },
-  { title: "Nutrition", href: "/foundations/nutrition", icon: Apple, description: "Fuel your brain with essential nutrients" },
   { title: "Exercise", href: "/foundations/exercise", icon: Dumbbell, description: "BDNF and neuroplasticity through movement" },
+  { title: "Nutrition", href: "/foundations/nutrition", icon: Apple, description: "Fuel your brain with essential nutrients" },
+  { title: "Meditation", href: "/foundations/meditation", icon: Heart, description: "Stress reduction and focused attention training" },
+  { title: "Social Interaction", href: "/foundations/social", icon: MessageCircle, description: "Cognitive stimulation through meaningful connection" },
 ];
 
 const stats = [
@@ -207,24 +209,24 @@ export default function Index() {
                 Prerequisites
               </span>
               <h2 className="font-mono text-3xl md:text-4xl font-bold text-foreground mb-3">
-                The Foundations
+                The 5 Pillars
               </h2>
               <p className="text-muted-foreground max-w-xl text-lg">
-                Training without proper foundations is like building on sand. 
-                These are non-negotiables.
+                Before any brain training tool, make sure you are doing ALL of the 5 pillars. 
+                These are non-negotiables with extensive scientific backing.
               </p>
             </div>
             <Link 
               to="/foundations" 
               className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors shrink-0"
             >
-              View all
+              View details
               <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
 
-          <div className="grid sm:grid-cols-3 gap-5">
-            {foundations.map((item, index) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {pillars.map((item, index) => (
               <motion.div 
                 key={item.title} 
                 initial={{ opacity: 0, y: 20 }} 
@@ -234,20 +236,17 @@ export default function Index() {
               >
                 <Link 
                   to={item.href} 
-                  className="group flex items-start gap-4 p-6 bg-card border border-border rounded-2xl hover:border-accent/40 hover:shadow-xl transition-all duration-300"
+                  className="group flex flex-col items-center text-center p-5 bg-card border border-border rounded-2xl hover:border-accent/40 hover:shadow-xl transition-all duration-300"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-br from-secondary to-secondary/50 rounded-xl flex items-center justify-center group-hover:from-accent/20 group-hover:to-accent/10 transition-colors duration-300 shrink-0">
+                  <div className="w-12 h-12 bg-gradient-to-br from-secondary to-secondary/50 rounded-xl flex items-center justify-center group-hover:from-accent/20 group-hover:to-accent/10 transition-colors duration-300 mb-3">
                     <item.icon className="w-6 h-6 text-foreground group-hover:text-accent transition-colors duration-300" />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-mono font-semibold text-foreground group-hover:text-accent transition-colors mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+                  <h3 className="font-mono font-semibold text-foreground group-hover:text-accent transition-colors mb-1 text-sm">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground line-clamp-2">
+                    {item.description}
+                  </p>
                 </Link>
               </motion.div>
             ))}

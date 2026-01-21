@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Moon, Apple, Dumbbell, ArrowRight, AlertTriangle } from "lucide-react";
+import { Moon, Apple, Dumbbell, ArrowRight, AlertTriangle, Heart, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/ui/PageHeader";
 
-const foundations = [
+const pillars = [
   {
     title: "Sleep",
     description: "Sleep is when memory consolidation happens. Without adequate sleep, training gains don't stick. Aim for 7-9 hours and consistent sleep/wake times.",
@@ -16,6 +16,19 @@ const foundations = [
       "Memory consolidation occurs during sleep",
       "Sleep deprivation impairs working memory and attention",
       "Consistency matters as much as duration",
+    ],
+  },
+  {
+    title: "Exercise",
+    description: "Physical exercise is one of the most evidence-backed interventions for cognitive function. It promotes BDNF, neurogenesis, and improved blood flow to the brain.",
+    href: "/foundations/exercise",
+    icon: Dumbbell,
+    color: "from-orange-500/20 to-orange-500/5",
+    iconColor: "text-orange-500 dark:text-orange-400",
+    keyPoints: [
+      "BDNF promotes neuroplasticity",
+      "Aerobic exercise has the strongest cognitive benefits",
+      "Even walking improves focus and mood",
     ],
   },
   {
@@ -32,16 +45,29 @@ const foundations = [
     ],
   },
   {
-    title: "Exercise",
-    description: "Physical exercise is one of the most evidence-backed interventions for cognitive function. It promotes BDNF, neurogenesis, and improved blood flow to the brain.",
-    href: "/foundations/exercise",
-    icon: Dumbbell,
-    color: "from-orange-500/20 to-orange-500/5",
-    iconColor: "text-orange-500 dark:text-orange-400",
+    title: "Meditation",
+    description: "Meditation trains attention and reduces stress. Regular practice leads to measurable changes in brain structure and improved cognitive control.",
+    href: "/foundations/meditation",
+    icon: Heart,
+    color: "from-rose-500/20 to-rose-500/5",
+    iconColor: "text-rose-500 dark:text-rose-400",
     keyPoints: [
-      "BDNF promotes neuroplasticity",
-      "Aerobic exercise has the strongest cognitive benefits",
-      "Even walking improves focus and mood",
+      "Reduces stress hormones that impair cognition",
+      "Trains sustained attention and focus",
+      "Promotes neuroplasticity in attention networks",
+    ],
+  },
+  {
+    title: "Social Interaction",
+    description: "Meaningful social engagement is cognitively demanding and protective. Regular interaction exercises language, theory of mind, and executive function.",
+    href: "/foundations/social",
+    icon: MessageCircle,
+    color: "from-blue-500/20 to-blue-500/5",
+    iconColor: "text-blue-500 dark:text-blue-400",
+    keyPoints: [
+      "Engages multiple cognitive systems simultaneously",
+      "Protects against cognitive decline",
+      "Provides motivation and accountability",
     ],
   },
 ];
@@ -50,24 +76,25 @@ const hierarchy = [
   { step: 1, title: "Sleep", desc: "Non-negotiable. Fix this first." },
   { step: 2, title: "Exercise", desc: "30 minutes of cardio has immediate cognitive effects." },
   { step: 3, title: "Nutrition", desc: "Stable blood sugar, adequate protein, essential fats." },
-  { step: 4, title: "Stress management", desc: "Chronic stress impairs memory and focus." },
-  { step: 5, title: "Cognitive training", desc: "Now your training will actually stick." },
+  { step: 4, title: "Meditation", desc: "Even 10 minutes daily reduces cognitive stress." },
+  { step: 5, title: "Social", desc: "Meaningful connection keeps the brain engaged." },
+  { step: 6, title: "Training", desc: "Now your cognitive training will actually stick." },
 ];
 
 export default function Foundations() {
   return (
     <Layout>
       <PageHeader
-        title="Foundations"
-        description="Cognitive training without proper foundations is like trying to build muscle while malnourished and sleep-deprived. These aren't optional—they're prerequisites."
+        title="The 5 Pillars"
+        description="Cognitive Enhancement tools are currently regarded as pseudoscience. What isn't, however, are these 5 pillars with a plethora of studies showing massive cognitive benefits. Before any brain training—master these first."
       />
 
       <section>
         <div className="max-w-6xl mx-auto px-6 py-16">
           <div className="space-y-8">
-            {foundations.map((foundation, index) => (
+            {pillars.map((pillar, index) => (
               <motion.div
-                key={foundation.title}
+                key={pillar.title}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
@@ -78,21 +105,24 @@ export default function Foundations() {
                 <div className="flex flex-col md:flex-row gap-8">
                   <div className="md:w-2/3">
                     <div className="flex items-center gap-4 mb-4">
-                      <div className={`w-14 h-14 bg-gradient-to-br ${foundation.color} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                        <foundation.icon className={`w-7 h-7 ${foundation.iconColor}`} />
+                      <div className={`w-14 h-14 bg-gradient-to-br ${pillar.color} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                        <pillar.icon className={`w-7 h-7 ${pillar.iconColor}`} />
                       </div>
-                      <h2 className="font-mono text-2xl font-semibold text-foreground">
-                        {foundation.title}
-                      </h2>
+                      <div>
+                        <span className="text-xs font-mono text-accent uppercase tracking-wider">Pillar {index + 1}</span>
+                        <h2 className="font-mono text-2xl font-semibold text-foreground">
+                          {pillar.title}
+                        </h2>
+                      </div>
                     </div>
                     <p className="text-muted-foreground leading-relaxed mb-6">
-                      {foundation.description}
+                      {pillar.description}
                     </p>
                     <Link
-                      to={foundation.href}
+                      to={pillar.href}
                       className="group/link inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent/80 transition-colors"
                     >
-                      Learn more about {foundation.title.toLowerCase()}
+                      Learn more about {pillar.title.toLowerCase()}
                       <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                     </Link>
                   </div>
@@ -102,7 +132,7 @@ export default function Foundations() {
                       Key Points
                     </h3>
                     <ul className="space-y-3">
-                      {foundation.keyPoints.map((point, i) => (
+                      {pillar.keyPoints.map((point, i) => (
                         <li key={i} className="flex gap-3 text-sm text-muted-foreground">
                           <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
                           {point}
@@ -133,11 +163,11 @@ export default function Foundations() {
               </div>
               
               <p className="text-muted-foreground mb-8 max-w-2xl">
-                Before spending hours on n-back or RRT, ensure your foundations are solid. 
-                The hierarchy, roughly:
+                Before spending hours on n-back or RRT, ensure your 5 pillars are solid. 
+                Sure, you'll still see some benefits without them, but they won't be as enhanced as they could be.
               </p>
               
-              <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
                 {hierarchy.map((item, index) => (
                   <motion.div
                     key={item.step}
@@ -158,8 +188,8 @@ export default function Foundations() {
               
               <div className="mt-8 p-4 bg-accent/10 border border-accent/25 rounded-xl">
                 <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">Don't skip ahead:</strong> Many people try to optimize step 5 while neglecting steps 1-4. 
-                  This is a common mistake that limits your potential gains.
+                  <strong className="text-foreground">Don't skip ahead:</strong> Many people try to optimize step 6 while neglecting steps 1-5. 
+                  This limits your potential gains significantly.
                 </p>
               </div>
             </div>

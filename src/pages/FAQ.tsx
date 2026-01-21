@@ -70,7 +70,7 @@ const faqs = [
     ]
   },
   {
-    category: "Foundations",
+    category: "The 5 Pillars",
     questions: [
       {
         q: "Why is sleep so important for cognitive training?",
@@ -82,7 +82,11 @@ const faqs = [
       },
       {
         q: "What about nootropics?",
-        a: "The community discusses nootropics with scientific skepticism. Most 'smart drugs' have limited evidence and potential side effects. Ensure your foundations are solid first: sleep, exercise, nutrition, stress management. These have far stronger evidence than any nootropic. Join the community discussions for evidence-based perspectives."
+        a: "The community discusses nootropics with scientific skepticism. Most 'smart drugs' have limited evidence and potential side effects. Ensure your 5 pillars are solid first: sleep, exercise, nutrition, meditation, social interaction. These have far stronger evidence than any nootropic. Join the community discussions for evidence-based perspectives."
+      },
+      {
+        q: "Why meditation over CCT for stress?",
+        a: "CCT (Cognitive Control Training) trains stress response through minor stress inoculation, but meditation's benefits are completely overshadowed by its cognitive benefits. Meditation directly trains attention, reduces cortisol, and promotes neuroplasticity. If you must choose, prioritize meditation."
       }
     ]
   },
@@ -109,7 +113,7 @@ const categoryIcons: Record<string, string> = {
   "Getting Started": "🚀",
   "Training Methods": "🧠",
   "Evidence & Results": "📊",
-  "Foundations": "🏗️",
+  "The 5 Pillars": "🏛️",
   "Community": "👥"
 };
 
