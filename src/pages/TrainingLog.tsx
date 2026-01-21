@@ -87,7 +87,7 @@ export default function TrainingLog() {
     <Layout>
       <PageHeader
         title="Training Log"
-        description="Track your cognitive training progress. Log sessions, monitor foundations, and observe transfer effects."
+        description="Track your cognitive training progress. Log sessions, monitor the 5 pillars, and observe transfer effects."
         badge="Interactive"
       />
 

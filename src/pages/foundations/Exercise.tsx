@@ -54,7 +54,7 @@ export default function Exercise() {
         title="Exercise"
         description="Physical exercise is one of the most evidence-backed interventions for cognitive function. It's not optional for anyone serious about cognitive enhancement."
         breadcrumb={[
-          { label: "Foundations", href: "/foundations" },
+          { label: "The 5 Pillars", href: "/foundations" },
           { label: "Exercise" },
         ]}
       />

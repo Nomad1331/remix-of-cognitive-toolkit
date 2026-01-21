@@ -40,7 +40,7 @@ export default function Sleep() {
         title="Sleep"
         description="Memory consolidation happens during sleep. Without adequate, quality sleep, cognitive training gains don't transfer to long-term storage. This isn't optional—it's foundational."
         breadcrumb={[
-          { label: "Foundations", href: "/foundations" },
+          { label: "The 5 Pillars", href: "/foundations" },
           { label: "Sleep" },
         ]}
       />

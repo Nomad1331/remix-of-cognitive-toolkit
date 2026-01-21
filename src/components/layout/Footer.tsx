@@ -8,10 +8,12 @@ const footerLinks = {
     { name: "Training Log", href: "/training-log" },
     { name: "Getting Started", href: "/getting-started" },
   ],
-  foundations: [
+  pillars: [
     { name: "Sleep", href: "/foundations/sleep" },
     { name: "Nutrition", href: "/foundations/nutrition" },
     { name: "Exercise", href: "/foundations/exercise" },
+    { name: "Meditation", href: "/foundations/meditation" },
+    { name: "Social Interaction", href: "/foundations/social" },
   ],
   community: [
     { name: "Join Discord", href: "https://discord.gg/cognitiveenhancement", external: true },
@@ -80,13 +82,13 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Foundations Links */}
+          {/* The 5 Pillars Links */}
           <div>
             <h4 className="font-mono font-semibold text-sm text-foreground mb-4 uppercase tracking-wider">
-              Foundations
+              The 5 Pillars
             </h4>
             <ul className="space-y-3">
-              {footerLinks.foundations.map((link) => (
+              {footerLinks.pillars.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.href}

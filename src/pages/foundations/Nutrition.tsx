@@ -44,7 +44,7 @@ export default function Nutrition() {
         title="Nutrition"
         description="Your brain uses 20% of your body's metabolic resources. What you eat directly affects cognitive performance, from blood sugar stability to neurotransmitter synthesis."
         breadcrumb={[
-          { label: "Foundations", href: "/foundations" },
+          { label: "The 5 Pillars", href: "/foundations" },
           { label: "Nutrition" },
         ]}
       />

@@ -73,7 +73,7 @@ const dailyRoutine = [
 const commonMistakes = [
   { mistake: "Training too long", fix: "Quality over quantity. 20-30 min total is enough. Mental fatigue hurts performance." },
   { mistake: "Chasing high N-Back levels", fix: "Level doesn't matter—70-80% accuracy at your current level is the sweet spot." },
-  { mistake: "Skipping foundations", fix: "Poor sleep or no exercise? Fix that first. You can't out-train bad fundamentals." },
+  { mistake: "Skipping the 5 pillars", fix: "Poor sleep or no exercise? Fix that first. You can't out-train bad fundamentals." },
   { mistake: "No transfer practice", fix: "Training alone isn't enough. Deliberately apply improved focus to real tasks." },
   { mistake: "Inconsistent schedule", fix: "Same time every day. Consistency matters more than session length." }
 ];

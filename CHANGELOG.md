@@ -2,6 +2,29 @@
 
 All notable changes to the Cognitive Enhancement website will be documented in this file.
 
+## [2.2.0] - 2026-01-21
+
+### Added
+- **Scroll to Top on Navigation** - Pages now automatically scroll to top when navigating between routes
+- **Meditation Pillar Page** (`/foundations/meditation`) - New page covering attention training through meditation
+- **Social Interaction Pillar Page** (`/foundations/social`) - New page on cognitive benefits of meaningful social engagement
+- **Terms & Definitions** - Added neuroplasticity, neuron, stimulus terminology from community docs
+
+### Changed
+- **Renamed "Foundations" to "The 5 Pillars"** - Updated across all navigation, headers, footers, and content
+- **Homepage Pillars Section** - Now displays all 5 pillars in a responsive grid instead of just 3
+- **"View All" → "View Details"** - Updated CTA text on homepage pillars section
+- **Navigation Dropdowns** - Added Meditation and Social Interaction to the 5 Pillars dropdown
+- **Footer Links** - Updated to include all 5 pillars
+- **FAQ Categories** - Renamed "Foundations" category to "The 5 Pillars", added meditation FAQ
+- **Breadcrumbs** - All pillar subpages now show "The 5 Pillars" in breadcrumb
+
+### Technical
+- Created `ScrollToTop` component using React Router's `useLocation` hook
+- Added new routes for `/foundations/meditation` and `/foundations/social`
+
+---
+
 ## [2.1.0] - 2026-01-21
 
 ### Added
